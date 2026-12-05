@@ -38,6 +38,8 @@ Lista rzeczy do domknięcia w module autoryzacji i fundamentach aplikacji, zanim
 
 ### 3. Odświeżanie tokenów (access + refresh)
 
+> **Poradnik krok po kroku (punkty 3 i 4):** [refresh-tokens-guide.md](../../backend/docs/refresh-tokens-guide.md). Uwaga: poradnik ustawia refresh token z `path: '/auth'` zamiast `'/auth/refresh'`, bo potrzebuje go też `/auth/logout` (uzasadnienie w sekcji 5.5 poradnika).
+
 Docelowy model:
 - **Access token** krótki (np. 15 min), ciasteczko `HttpOnly`.
 - **Refresh token** długi (np. 7 dni), osobne ciasteczko `HttpOnly` z `path: '/auth/refresh'`, żeby przeglądarka nie wysyłała go przy każdym zapytaniu.
